@@ -1,5 +1,7 @@
 <h1 align="center">WARPSCOUT</h1>
 
+> **Windows GUI:** this fork ships a ready-to-use Windows app for WarpScout — Russian UI, live scan results, dark/light themes and one-click config export. See [gui/README.md](gui/README.md).
+
 ![WARPSCOUT multi-node](.github/assets/warpscout-multi-node.png)
 
 <p align="center">Find Cloudflare WARP endpoints that work from your network, and see where they exit.</p>

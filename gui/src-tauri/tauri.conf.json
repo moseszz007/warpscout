@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WarpScout",
+  "version": "0.1.0",
+  "identifier": "com.moseszz.warpscout",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "WarpScout",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 980,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true,
+        "theme": "Dark",
+        "backgroundColor": "#080b10"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": ["resources/warpscout.exe"],
+    "shortDescription": "Cloudflare WARP endpoint scanner",
+    "longDescription": "WarpScout finds Cloudflare WARP endpoints that work from your network, shows the edge node and exit region, and writes a ready-to-import AmneziaWG, WireGuard, mihomo, Xray or sing-box config."
+  }
+}

@@ -1,5 +1,7 @@
 <h1 align="center">WARPSCOUT</h1>
 
+> **Windows-интерфейс:** в этом форке есть готовая оболочка WarpScout для Windows — русский интерфейс, живые результаты сканирования, тёмная и светлая темы и экспорт конфигов в один клик. См. [gui/README.md](gui/README.md).
+
 ![WARPSCOUT multi-node](.github/assets/warpscout-multi-node.png)
 
 <p align="center">Поиск эндпоинтов Cloudflare WARP, которые работают из вашей сети, и проверка того, где они выходят.</p>

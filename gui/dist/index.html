@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WarpScout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v9l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-9A2.5 2.5 0 0 0 2 6.5v9A2.5 2.5 0 0 0 4.5 18H8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5V3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 3v6h8V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.5h.1M7 16.5h.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.6 3.6-5.5 7.5-5.5s6.8 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" fill="currentColor"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5h18M9 9.5V20" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><svg><use href="#i-radar"/></svg></div>
+        <div class="brand-text">
+          <strong>WarpScout</strong>
+          <span>Cloudflare WARP</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="scan">
+          <svg><use href="#i-activity"/></svg><span>Сканирование</span>
+        </button>
+        <button class="nav-item" data-view="account">
+          <svg><use href="#i-user"/></svg><span>Аккаунт</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <svg><use href="#i-settings"/></svg><span>О программе</span>
+        </button>
+      </nav>
+
+      <div class="side-card account-card" id="accountCard">
+        <div class="side-card-head">
+          <span class="dot" id="accountDot"></span>
+          <span>Аккаунт WARP</span>
+        </div>
+        <p id="accountText">Проверяем…</p>
+        <button class="btn small subtle" id="accountAction">Создать аккаунт</button>
+      </div>
+
+      <div class="side-card tip-card">
+        <div class="side-card-head"><svg class="mini"><use href="#i-server"/></svg><span>Совет</span></div>
+        <p>На сетях с DPI начните с <b>AmneziaWG</b> и включённой проверки туннеля — так отсеиваются узлы, которые рвутся через пару секунд.</p>
+      </div>
+
+      <div class="sidebar-foot">
+        <span id="versionLine">WarpScout GUI</span>
+        <span class="sep">·</span>
+        <span id="wsVersionLine">warpscout</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="titles">
+          <h1 id="pageTitle">Сканирование endpoint'ов</h1>
+          <p id="pageSub">Найдите рабочий узел Cloudflare WARP и получите готовый конфиг.</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" title="Сменить тему">
+            <svg class="only-dark"><use href="#i-sun"/></svg>
+            <svg class="only-light"><use href="#i-moon"/></svg>
+          </button>
+          <button class="btn primary" id="scanBtn">
+            <svg><use href="#i-play"/></svg><span>Сканировать</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="view" id="view-scan">
+        <div class="card controls">
+          <div class="control-row">
+            <span class="control-label">Протокол</span>
+            <div class="segmented" id="protoSeg">
+              <button data-proto="awg" class="active">AmneziaWG</button>
+              <button data-proto="wg">WireGuard</button>
+              <button data-proto="masque">MASQUE</button>
+              <button data-proto="masque-h2">MASQUE H2</button>
+            </div>
+          </div>
+          <div class="control-row wrap">
+            <span class="control-label">Проверки</span>
+            <div class="chips" id="optionChips">
+              <label class="chip"><input type="checkbox" id="optTun" checked><span>Туннель <kbd>-P</kbd></span></label>
+              <label class="chip"><input type="checkbox" id="optSpeed"><span>Скорость</span></label>
+              <label class="chip"><input type="checkbox" id="optIpv6"><span>IPv6</span></label>
+              <label class="chip"><input type="checkbox" id="optDme" checked><span>Без DME</span></label>
+              <label class="chip"><input type="checkbox" id="optFull"><span>Полный перебор</span></label>
+            </div>
+            <button class="btn ghost small" id="advBtn">
+              <svg class="chev"><use href="#i-chevron"/></svg><span>Параметры</span>
+            </button>
+          </div>
+
+          <div class="advanced" id="advanced">
+            <div class="field">
+              <label>Выборка на подсеть</label>
+              <div class="range-row"><input type="range" id="optSample" min="1" max="20" value="5"><output id="optSampleVal">5</output></div>
+            </div>
+            <div class="field">
+              <label>Таймаут, сек</label>
+              <div class="range-row"><input type="range" id="optTimeout" min="1" max="10" value="2"><output id="optTimeoutVal">2</output></div>
+            </div>
+            <div class="field">
+              <label>Потоков туннеля</label>
+              <div class="range-row"><input type="range" id="optJobs" min="1" max="30" value="10"><output id="optJobsVal">10</output></div>
+            </div>
+            <div class="field">
+              <label>Первый пакет (I1)</label>
+              <select id="optI1">
+                <option value="">Авто</option>
+                <option value="quic">QUIC</option>
+                <option value="dns">DNS</option>
+                <option value="sip">SIP</option>
+                <option value="stun">STUN</option>
+                <option value="random">Случайный</option>
+              </select>
+            </div>
+            <div class="field" id="sniField" hidden>
+              <label>MASQUE SNI</label>
+              <input type="text" id="optSni" placeholder="www.apple.com">
+            </div>
+            <div class="field">
+              <label>Только узлы</label>
+              <input type="text" id="optNodes" placeholder="HEL, ARN, FRA">
+            </div>
+            <div class="field">
+              <label>Только страны</label>
+              <input type="text" id="optCountries" placeholder="DE, NL, SE">
+            </div>
+            <div class="field">
+              <label>Исключить узлы</label>
+              <input type="text" id="optExcludeNodes" placeholder="DME">
+            </div>
+            <div class="field">
+              <label>Свои адреса <span class="hint">-target</span></label>
+              <input type="text" id="optTarget" placeholder="188.114.98.58, 162.159.192.0/28">
+            </div>
+            <div class="field wide">
+              <label>Заметка</label>
+              <input type="text" id="optNote" placeholder="Например: вечер, домашняя сеть">
+            </div>
+            <div class="adv-actions">
+              <button class="btn ghost small" id="resetBtn"><svg><use href="#i-refresh"/></svg><span>Сбросить</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card progress-card" id="progressCard" hidden>
+          <div class="progress-top">
+            <div class="progress-phase">
+              <span class="pulse-dot"></span>
+              <div>
+                <strong id="phaseLabel">Поиск портов</strong>
+                <span id="phaseSub">Проверяем, какие порты пропускает сеть</span>
+              </div>
+            </div>
+            <div class="progress-stats">
+              <div><span id="progressCount">0 / 0</span><small>проверено</small></div>
+              <div><span id="progressFound">0</span><small>рабочих</small></div>
+              <div><span id="progressTime">00:00</span><small>время</small></div>
+            </div>
+          </div>
+          <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+          <div class="progress-foot">
+            <span id="progressLog">Готовим сканирование…</span>
+            <button class="btn ghost small" id="cancelBtn"><svg><use href="#i-stop"/></svg><span>Остановить</span></button>
+          </div>
+        </div>
+
+        <div class="best-card" id="bestCard" hidden>
+          <div class="best-left">
+            <div class="best-star"><svg><use href="#i-star"/></svg></div>
+            <div>
+              <span class="best-label">Лучший endpoint</span>
+              <strong id="bestAddr">—</strong>
+              <span id="bestMeta" class="best-meta"></span>
+            </div>
+          </div>
+          <div class="best-actions">
+            <button class="btn subtle small" id="bestCopy"><svg><use href="#i-copy"/></svg><span>Копировать</span></button>
+            <button class="btn primary small" id="bestSave"><svg><use href="#i-save"/></svg><span>Конфиг</span></button>
+          </div>
+        </div>
+
+        <div class="card results-card">
+          <div class="results-head">
+            <div class="results-title">
+              <h2>Рабочие узлы</h2>
+              <span class="badge" id="resultCount">0</span>
+              <span class="results-hint" id="sortHint">сортировка: как нашёл сканер</span>
+            </div>
+            <div class="results-actions">
+              <button class="btn ghost small" id="csvBtn" disabled><svg><use href="#i-table"/></svg><span>CSV</span></button>
+            </div>
+          </div>
+          <div class="table-wrap" id="tableWrap">
+            <table class="results">
+              <thead>
+                <tr>
+                  <th class="th-idx">#</th>
+                  <th data-sort="node">Узел <span class="sort-mark"></span></th>
+                  <th data-sort="city">Локация <span class="sort-mark"></span></th>
+                  <th data-sort="seen">Видно как <span class="sort-mark"></span></th>
+                  <th data-sort="ping" class="num">Ping <span class="sort-mark"></span></th>
+                  <th data-sort="tun" class="num">Туннель <span class="sort-mark"></span></th>
+                  <th data-sort="loss" class="num">Потери <span class="sort-mark"></span></th>
+                  <th data-sort="speed" class="num">Mbps <span class="sort-mark"></span></th>
+                  <th class="th-act"></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="emptyState">
+              <div class="empty-art"><svg><use href="#i-radar"/></svg></div>
+              <h3>Пока пусто</h3>
+              <p>Запустите сканирование — рабочие endpoint'ы появятся здесь, а лучший можно сразу превратить в конфиг.</p>
+              <button class="btn subtle" id="emptyScan"><svg><use href="#i-play"/></svg><span>Начать сканирование</span></button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card torn-card" id="tornCard" hidden>
+          <summary>
+            <span class="torn-title"><svg class="mini"><use href="#i-alert"/></svg> Оборванные соединения <span class="badge warn" id="tornCount">0</span></span>
+            <span class="torn-sub">Подключились, но DPI оборвал поток. В обычной работе выглядят как «VPN подключился и завис».</span>
+          </summary>
+          <div class="torn-list" id="tornList"></div>
+        </details>
+      </section>
+
+      <section class="view" id="view-account" hidden>
+        <div class="card account-page">
+          <div class="account-hero">
+            <div class="account-orb"><svg><use href="#i-user"/></svg></div>
+            <div>
+              <h2>Аккаунт WARP</h2>
+              <p>Аккаунт нужен, чтобы поднимать туннели и проверять реальный узел выхода. Он создаётся один раз и хранится локально.</p>
+            </div>
+          </div>
+          <div class="kv">
+            <div><span>Статус</span><strong id="accStatus">—</strong></div>
+            <div><span>Файл</span><code id="accPath">—</code></div>
+            <div><span>Каталог</span><code id="accDir">—</code></div>
+            <div><span>warpscout</span><strong id="accWs">—</strong></div>
+          </div>
+          <div class="account-actions">
+            <button class="btn primary" id="registerBtn"><svg><use href="#i-user"/></svg><span>Создать / обновить аккаунт</span></button>
+            <button class="btn ghost" id="openDirBtn"><svg><use href="#i-folder"/></svg><span>Открыть папку</span></button>
+          </div>
+          <div class="console" id="regLog" hidden></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-about" hidden>
+        <div class="card about-page">
+          <div class="about-hero">
+            <div class="brand-logo big"><svg><use href="#i-radar"/></svg></div>
+            <div>
+              <h2>WarpScout для Windows</h2>
+              <p>Удобная оболочка для <a href="#" id="upstreamLink">warpscout</a> — сканера endpoint'ов Cloudflare WARP. Ищет рабочие адреса, показывает узел и регион выхода, собирает готовый конфиг для AmneziaWG, WireGuard, mihomo, Xray и sing-box.</p>
+            </div>
+          </div>
+          <div class="about-grid">
+            <div class="about-item"><span>Интерфейс</span><strong id="aboutGui">0.1.0</strong></div>
+            <div class="about-item"><span>Движок warpscout</span><strong id="aboutWs">—</strong></div>
+            <div class="about-item"><span>Лицензия</span><strong>MIT</strong></div>
+            <div class="about-item"><span>Протоколы</span><strong>WG · AWG · MASQUE</strong></div>
+          </div>
+          <div class="about-actions">
+            <button class="btn subtle" id="releasesBtn"><svg><use href="#i-download"/></svg><span>Релизы warpscout</span></button>
+          </div>
+          <p class="fineprint">Данные сканирования остаются на этом компьютере. Аккаунт WARP и конфиги никуда не отправляются.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="configOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3>Сохранить конфиг</h3><p id="configSub">Готовый конфиг для выбранного endpoint'а</p></div>
+        <button class="icon-btn" data-close><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Формат</label>
+          <select id="confFormat">
+            <option value="native">Native (.conf / config.json)</option>
+            <option value="mihomo">mihomo (YAML)</option>
+            <option value="mihomo-json">mihomo (JSON)</option>
+            <option value="xray">Xray / 3x-ui</option>
+            <option value="sing-box">sing-box</option>
+          </select>
+        </div>
+        <div class="conf-preview" id="confPreview">Нажмите «Сгенерировать», чтобы увидеть конфиг.</div>
+        <div class="conf-actions">
+          <button class="btn subtle" id="genConfBtn"><svg><use href="#i-refresh"/></svg><span>Сгенерировать</span></button>
+          <button class="btn ghost" id="copyConfBtn" disabled><svg><use href="#i-copy"/></svg><span>Копировать</span></button>
+          <button class="btn primary" id="saveConfBtn" disabled><svg><use href="#i-save"/></svg><span>Сохранить как…</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
