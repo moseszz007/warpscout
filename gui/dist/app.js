@@ -710,10 +710,22 @@
   $("#upstreamLink").addEventListener("click", (e) => {
     e.preventDefault();
     if (hasTauri) invoke("open_url", { url: "https://github.com/vernette/warpscout" }).catch(() => {});
+    else window.open("https://github.com/vernette/warpscout", "_blank", "noopener");
   });
   $("#releasesBtn").addEventListener("click", () => {
     if (hasTauri) invoke("open_url", { url: "https://github.com/vernette/warpscout/releases" }).catch(() => {});
+    else window.open("https://github.com/vernette/warpscout/releases", "_blank", "noopener");
   });
+
+  function showDemoBanner() {
+    const main = document.querySelector(".main");
+    const topbar = main?.querySelector(".topbar");
+    if (!main || !topbar || document.querySelector(".demo-banner")) return;
+    const b = document.createElement("div");
+    b.className = "demo-banner";
+    b.innerHTML = `<span class="demo-dot"></span><div><strong>Демо в браузере</strong><span>Реальное сканирование — в Windows-приложении: браузер не может открывать UDP/QUIC и запускать локальный движок warpscout. Здесь интерфейс работает на примерах данных.</span></div><a class="btn small primary" href="https://github.com/moseszz007/warpscout/releases/latest" target="_blank" rel="noreferrer">Скачать для Windows</a>`;
+    topbar.insertAdjacentElement("afterend", b);
+  }
 
   /* ---------- backend events ---------- */
   function wireEvents() {
@@ -853,6 +865,7 @@
   refreshInfo();
   if (!hasTauri) {
     // Browser preview: show a populated table so the design can be reviewed.
+    showDemoBanner();
     state.scan.result = mockResult();
     state.scan.live = new Map(mockEndpoints().map((e) => [e.endpoint, e]));
     renderResults();

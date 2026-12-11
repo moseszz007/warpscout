@@ -1,7 +1,7 @@
 {
   "name": "warpscout-gui",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A convenient Windows interface for the WarpScout Cloudflare WARP endpoint scanner",
   "scripts": {
     "tauri": "tauri",

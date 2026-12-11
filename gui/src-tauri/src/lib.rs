@@ -1,7 +1,7 @@
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -78,7 +78,23 @@ struct AppInfo {
     dir: String,
 }
 
+static PORTABLE: OnceLock<Option<PathBuf>> = OnceLock::new();
+
+/// A portable copy is recognised by `portable.txt` next to the exe. Its account, engine and WebView2 data stay in that
+/// folder instead of `%LOCALAPPDATA%`, so the whole thing can live on a USB stick.
+fn portable_dir() -> Option<&'static PathBuf> {
+    PORTABLE
+        .get_or_init(|| {
+            let dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+            dir.join("portable.txt").is_file().then_some(dir)
+        })
+        .as_ref()
+}
+
 fn local_dir() -> PathBuf {
+    if let Some(dir) = portable_dir() {
+        return dir.clone();
+    }
     std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir)
@@ -98,7 +114,6 @@ fn resource_candidates(app: &AppHandle) -> Vec<PathBuf> {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(p) = exe.parent() {
             v.push(p.join("resources").join("warpscout.exe"));
-            v.push(p.join("warpscout.exe"));
         }
     }
     if let Ok(cwd) = std::env::current_dir() {
@@ -109,11 +124,32 @@ fn resource_candidates(app: &AppHandle) -> Vec<PathBuf> {
     v
 }
 
+fn normalized(path: &Path) -> String {
+    let s = path.to_string_lossy().to_lowercase();
+    s.strip_prefix(r"\\?\").unwrap_or(&s).to_string()
+}
+
+/// The scanner engine lives in `bin\` so a portable exe called `WarpScout.exe` is never mistaken for
+/// `warpscout.exe` (Windows filenames are case-insensitive).
+fn engine_path() -> PathBuf {
+    local_dir().join("bin").join("warpscout.exe")
+}
+
 fn ensure_binary(app: &AppHandle) -> Result<PathBuf, String> {
-    let dir = local_dir();
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Не удалось создать {}: {e}", dir.display()))?;
-    let dst = dir.join("warpscout.exe");
-    if let Some(src) = resource_candidates(app).into_iter().find(|p| p.is_file()) {
+    let dst = engine_path();
+    if let Some(parent) = dst.parent() {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| format!("Не удалось создать {}: {e}", parent.display()))?;
+    }
+    let own = std::env::current_exe().ok().map(|p| normalized(&p));
+    let src = resource_candidates(app).into_iter().find(|p| {
+        p.is_file()
+            && match &own {
+                Some(o) => *o != normalized(p),
+                None => true,
+            }
+    });
+    if let Some(src) = src {
         let needs_copy = match (std::fs::metadata(&dst), std::fs::metadata(&src)) {
             (Ok(a), Ok(b)) => a.len() != b.len(),
             (Err(_), _) => true,
@@ -464,6 +500,11 @@ fn open_url(url: String) -> Result<(), String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    if let Some(dir) = portable_dir() {
+        let data = dir.join("data").join("webview2");
+        let _ = std::fs::create_dir_all(&data);
+        std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", &data);
+    }
     tauri::Builder::default()
         .manage(ScanState::default())
         .manage(RegisterState::default())
