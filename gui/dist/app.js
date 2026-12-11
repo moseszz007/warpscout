@@ -873,7 +873,7 @@
     renderTorn();
     $("#csvBtn").disabled = false;
     $("#resultCount").textContent = String(state.scan.result.working.length);
-    state.info = { gui: "0.1.0", warpscout: "0.19.0", account: true, account_path: "%LOCALAPPDATA%\\WarpScout\\warpscout-account.json", dir: "%LOCALAPPDATA%\\WarpScout" };
+    state.info = { gui: "0.1.1", warpscout: "0.19.0", account: true, account_path: "%LOCALAPPDATA%\\WarpScout\\warpscout-account.json", dir: "%LOCALAPPDATA%\\WarpScout" };
     renderInfo();
   }
 })();
